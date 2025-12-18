@@ -1,0 +1,73 @@
+﻿<Page x:Class="CollegeLibraryApp.Pages.LibrarianOrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="White">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Поиск:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="TbSearch" Width="320" TextChanged="Filters_Changed"/>
+
+                <Button Content="Только Новые/Подтвержденные" Margin="20,0,0,0" Width="170" Height="32"
+                        Background="White" Click="ShowActive_Click"/>
+                <Button Content="Показать все" Margin="10,0,0,0" Width="120" Height="32"
+                        Background="White" Click="ShowAll_Click"/>
+                <Button Content="Обновить" Margin="10,0,0,0" Width="110" Height="32"
+                        Background="#00FA9A" Click="Reload_Click"/>
+            </StackPanel>
+        </Border>
+
+        <ListView Grid.Row="1" x:Name="LvOrders" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock FontWeight="Bold" FontSize="16" TextWrapping="Wrap">
+                                    <Run Text="{Binding BookTitle}"/>
+                                    <Run Text=" — "/>
+                                    <Run Text="{Binding BookAuthor}"/>
+                                </TextBlock>
+
+                                <TextBlock Margin="0,4,0,0">
+                                    <Run Text="Студент: "/><Run FontWeight="Bold" Text="{Binding StudentName}"/>
+                                    <Run Text="   Группа: "/><Run Text="{Binding StudentGroup}"/>
+                                    <Run Text="   Билет: "/><Run Text="{Binding StudentCardNo}"/>
+                                </TextBlock>
+
+                                <TextBlock Margin="0,2,0,0">
+                                    <Run Text="Создано: "/>
+                                    <Run Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}"/>
+                                    <Run Text="   Статус: "/><Run FontWeight="Bold" Text="{Binding Status}"/>
+                                </TextBlock>
+
+                                <TextBlock Margin="0,4,0,0" Foreground="Gray" TextWrapping="Wrap"
+                                           Text="{Binding Comment}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Content="Одобрить" Width="90" Height="32" Background="White"
+                                        Click="Approve_Click" Margin="0,0,10,0"/>
+                                <Button Content="Отказать" Width="90" Height="32" Background="White"
+                                        Click="Reject_Click" Margin="0,0,10,0"/>
+                                <Button Content="Выдать" Width="90" Height="32" Background="#00FA9A"
+                                        Click="Issue_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

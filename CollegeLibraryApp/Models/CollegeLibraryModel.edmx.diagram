@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="fc5e3f8be4c14716be65e9a35f9ea21c" Name="Diagram1">
+        <EntityTypeShape EntityType="CollegeLibraryModel.BookCategories" Width="1.5" PointX="1.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CollegeLibraryModel.BookCopies" Width="1.5" PointX="3" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CollegeLibraryModel.Books" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CollegeLibraryModel.Loans" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CollegeLibraryModel.Reservations" Width="1.5" PointX="8.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CollegeLibraryModel.Roles" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CollegeLibraryModel.Users" Width="1.5" PointX="3" PointY="3.125" IsExpanded="true" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Books_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Copies_Books" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Loans_Copy" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Res_Book" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Loans_Librarian" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Loans_Reservation" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Loans_Student" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Res_Librarian" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Res_Student" ManuallyRouted="false" />
+        <AssociationConnector Association="CollegeLibraryModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

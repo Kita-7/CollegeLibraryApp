@@ -1,0 +1,45 @@
+﻿<Page x:Class="CollegeLibraryApp.Pages.MyLoansPage"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="White">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Content="Обновить" Width="110" Height="32" Background="#00FA9A"
+                HorizontalAlignment="Right" Margin="0,0,0,10" Click="Reload_Click"/>
+
+        <ListView Grid.Row="1" x:Name="LvLoans">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock FontWeight="Bold" FontSize="16" TextWrapping="Wrap">
+                                <Run Text="{Binding BookTitle}"/>
+                                <Run Text=" — "/>
+                                <Run Text="{Binding BookAuthor}"/>
+                            </TextBlock>
+
+                            <TextBlock Margin="0,4,0,0">
+                                <Run Text="Инвентарный №: "/><Run FontWeight="Bold" Text="{Binding InventoryNo}"/>
+                            </TextBlock>
+
+                            <TextBlock Margin="0,2,0,0">
+                                <Run Text="Выдано: "/><Run Text="{Binding IssuedAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+                                <Run Text="   Срок: "/><Run FontWeight="Bold" Text="{Binding DueAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+                                <Run Text="   Возврат: "/><Run Text="{Binding ReturnedAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+                            </TextBlock>
+
+                            <TextBlock Foreground="Red" Margin="0,4,0,0"
+                                       Text="Просрочено!"
+                                       Visibility="{Binding IsOverdue, Converter={StaticResource BoolToVisibility}}"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
